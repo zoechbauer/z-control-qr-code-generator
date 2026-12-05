@@ -3,6 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 import { ChangeLogAccordionComponent } from './change-log-accordion.component';
 import { createTranslateServiceMock } from '@testing/translate-service.mock';
+import { environment } from 'src/environments/environment';
 
 describe('ChangeLogAccordionComponent', () => {
   let component: ChangeLogAccordionComponent;
@@ -32,5 +33,10 @@ describe('ChangeLogAccordionComponent', () => {
     spyOn(component.ionChange, 'emit');
     component.openChangelog();
     expect(component.ionChange.emit).toHaveBeenCalled();
+  });
+
+  it('should have the correct app name', () => {
+    component.appName = environment.app.name;
+    expect(component.appName).toBe('z-control QR Code Generator');
   });
 });

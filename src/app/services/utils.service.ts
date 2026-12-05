@@ -2,11 +2,11 @@ import { inject, Injectable } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { ModalController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { Subject, BehaviorSubject } from 'rxjs';
 
 import { GetHelpComponent } from '../ui/components/get-help/get-help.component';
 import { Tab } from '../shared/enums';
 import { MarkdownViewerComponent } from '../ui/components/markdown-viewer/markdown-viewer.component';
-import { Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -15,8 +15,31 @@ export class UtilsService {
   private readonly modalController = inject(ModalController);
   private readonly router = inject(Router);
 
+  /**
+   * Emits when the logo is clicked (used for feedback or navigation triggers).
+   */
   logoClickedSub = new Subject<boolean>();
+  /**
+   * Observable for logo click events.
+   */
   logoClicked$ = this.logoClickedSub.asObservable();
+  /**
+   * Emits when the back button is clicked (used for navigation triggers).
+   */
+  backButtonClickedSub = new Subject<boolean>();
+  /**
+   * Observable for back button click events.
+   */
+  backButtonClicked$ = this.backButtonClickedSub.asObservable();
+  /**
+   * Emits when the show back button state changes (used for UI triggers).
+   */
+  showBackButtonSub = new BehaviorSubject<boolean>(false);
+  /**
+   * Observable for show back button events.
+   */
+  showBackButton$ = this.showBackButtonSub.asObservable();
+  
   private currentModal: HTMLIonModalElement | null = null;
   private keyboardVisible = false;
   private deviceViewportHeight = 0;
@@ -125,9 +148,9 @@ export class UtilsService {
   }
 
   /**
-   * Determines if the device is a small device based on viewport height and keyboard visibility..
+   * Determines if the device is a small device based on viewport height and keyboard visibility.
    * @returns True if the device has a small height and is in portrait orientation,
-   * and the keyboard is not visible, false otherwise.
+   *          and the keyboard is not visible, false otherwise.
    */
   get isSmallDevice(): boolean {
     const layoutHeight = window.innerHeight;

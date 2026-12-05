@@ -130,7 +130,7 @@ export class TabQrPage implements OnInit, OnDestroy {
    * setting up event listeners, and initializing services.
    */
   ngOnInit(): void {
-    this.createSubscription();
+    this.setupSubscriptions();
     this.utilsService.showOrHideIonTabBar();
     this.setupEventListeners();
     this.setNumberOfRows();
@@ -140,7 +140,7 @@ export class TabQrPage implements OnInit, OnDestroy {
    * Creates a subscription to the selected language observable from local storage.
    * Updates the translation service with the selected language.
    */
-  private createSubscription(): void {
+  private setupSubscriptions(): void {
     this.langSub = this.localStorage.selectedLanguage$.subscribe((lang) => {
       this.translate.use(lang);
       this.translate.setFallbackLang(lang);

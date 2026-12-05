@@ -236,4 +236,11 @@ ion-title {
   .additional-right-margin {
     margin-right: 36px;
   }
+
+  .accordion-expanded ion-icon {
+    margin-right: 6px;
+    margin-bottom: 3px;
+    vertical-align: middle;
+    color: var(--ion-text-color);
+  }
 }

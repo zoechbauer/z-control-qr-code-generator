@@ -13,6 +13,10 @@ describe('UtilsService', () => {
   let service: UtilsService;
   let routerSpy: jasmine.SpyObj<Router>;
   let modalControllerSpy: jasmine.SpyObj<ModalController>;
+  const originalVisualViewportDescriptor = Object.getOwnPropertyDescriptor(
+    window,
+    'visualViewport',
+  );
 
   beforeEach(() => {
     modalControllerSpy = jasmine.createSpyObj('ModalController', [
@@ -32,6 +36,16 @@ describe('UtilsService', () => {
 
   afterEach(() => {
     WindowMockUtil.restore();
+    service['keyboardVisible'] = false;
+    if (originalVisualViewportDescriptor) {
+      Object.defineProperty(
+        window,
+        'visualViewport',
+        originalVisualViewportDescriptor,
+      );
+    } else {
+      Reflect.deleteProperty(window, 'visualViewport');
+    }
   });
 
   it('should be created', () => {
@@ -479,6 +493,11 @@ describe('UtilsService', () => {
     });
 
     it('should return false when keyboard is not visible', () => {
+      WindowMockUtil.mockInnerHeight(800);
+      Object.defineProperty(window, 'visualViewport', {
+        configurable: true,
+        value: { height: 800 },
+      });
       service['keyboardVisible'] = false;
       expect(service.isKeyboardVisible).toBe(false);
     });

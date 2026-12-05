@@ -1,16 +1,6 @@
-import {
-  Component,
-  OnDestroy,
-  OnInit,
-  inject,
-} from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { NgIf } from '@angular/common';
-import {
-  IonAccordionGroup,
-  IonButton,
-  IonContent,
-  IonIcon,
-} from '@ionic/angular/standalone';
+import { IonAccordionGroup, IonContent } from '@ionic/angular/standalone';
 import { Subscription } from 'rxjs';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 
@@ -49,9 +39,7 @@ type AccordionValue = (typeof ACCORDION_VALUES)[number];
   templateUrl: './tab-settings.page.html',
   imports: [
     IonAccordionGroup,
-    IonButton,
     IonContent,
-    IonIcon,
     TranslatePipe,
     NgIf,
     HeaderComponent,
@@ -132,6 +120,9 @@ export class TabSettingsPage implements OnInit, OnDestroy {
       this.utilsService.logoClicked$.subscribe(() => {
         this.openFeedbackAccordion();
       }),
+      this.utilsService.backButtonClicked$.subscribe(() => {
+        this.showAllAccordionsAndHideBackButton();
+      }),
     );
   }
 
@@ -167,6 +158,8 @@ export class TabSettingsPage implements OnInit, OnDestroy {
 
     this.openAccordion = value;
     this.showAllAccordions = this.openAccordion == null;
+
+    this.utilsService.showBackButtonSub.next(!this.showAllAccordions);
   }
 
   /**
@@ -206,11 +199,12 @@ export class TabSettingsPage implements OnInit, OnDestroy {
   }
 
   /**
-   * Shows all accordions by resetting the open accordion state.
+   * Shows all accordions and hides the back button.
    */
-  showAll() {
+  showAllAccordionsAndHideBackButton() {
     this.openAccordion = null;
     this.showAllAccordions = true;
+    this.utilsService.showBackButtonSub.next(false);
   }
 
   /**

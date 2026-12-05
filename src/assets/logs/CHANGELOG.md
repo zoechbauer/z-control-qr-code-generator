@@ -2,6 +2,29 @@
 
 All recent updates and improvements to our **z&#8209;control QR Code Generator** app.
 
+## [3.1] - 2026-12-04
+
+### 🚀 Improvements
+
+- **Back button layout**
+  - Moved Back controls for settings accordions and the privacy policy into the shared header for consistent navigation and improved accessibility.
+
+### 🔧 Internal
+
+- **Modernize HTTP testing setup**
+  - Updated the HTTP testing setup to use `provideHttpClient` and `provideHttpClientTesting` for better alignment with Angular's latest practices.
+- **Refactored feedback accordion**
+  - Removed the old footer section from the feedback accordion.
+- **Updated app name handling**
+  - Ensured the app name is consistently retrieved from the environment configuration.
+- **Unit tests**
+  - Updated test, suite: **495 specs passing with 99.6% statement coverage**.
+
+### 📦 Installations
+
+- **Web (Firebase)**: The latest web version has been published and is available via the hosting URL.
+- **Mobile (Google Play)**: A new mobile APK/AAB has been published.
+
 ## [3.0] - 2026-11-27
 
 ### 🚀 Improvements

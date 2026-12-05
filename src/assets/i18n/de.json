@@ -2,6 +2,7 @@
   "------ header page": "-------",
   "HEADER_QR_CODE": "QR Code",
   "HEADER_SETTINGS": "Einstellungen",
+
   "------ enums": "-------",
   "QrCodesCountPerPage.FULL_PAGE": "So viele wie möglich",
   "QrCodesCountPerPage.CUSTOM_NUMBER": "Ich möchte Anzahl erfassen",
@@ -21,13 +22,21 @@
   "SET_QR_CODE_SIZE": "QR-Code Größe für PDF festlegen",
   "EMAIL_ADDRESSES": "E-Mail Adressen verwalten",
   "SELECT_LANGUAGE": "Sprache auswählen",
-  "FEEDBACK": "Feedback",
-  "FEEDBACK_TO": "Feedback an",
   "INFORMATIONS": "Informationen",
   "PRIVACY_POLICY": "Datenschutz-Bestimmungen",
   "GET_SOURCE_CODE": "Quellcode abrufen",
   "INSTALL_MOBILE_APP": "Mobile App installieren",
   "RELEASE-NOTES": "App Version {{versionInfo}} - Versionshinweise",
+  "SETTINGS.FEEDBACK": {
+    "ACCORDION": "Feedback an z-control senden",
+    "SEPARATOR": "Feedback",
+    "Z-CONTROL-DESCRIPTION": "Innovative Open Source Lösungen & Tools",
+    "ALWAYS_FREE": "Immer kostenlos",
+    "COUNTRY": "Österreich",
+    "TOOLTIP": {
+      "CONTACT_SUPPORT": "Kontaktieren Sie den Support von z-control per Mail"
+    }
+  },
 
   "------ print settings": "-------",
   "QR_CODE_SIZE": "Größe des QR-Codes",
@@ -71,6 +80,7 @@
   "TOOLTIP_HEADER.GOTO_QR_CODE": "Zu QR-Code-Seite wechseln",
   "TOOLTIP_HEADER.GOTO_SETTINGS": "Zu Einstellungsseite wechseln",
   "TOOLTIP_HEADER.OPEN_HELP": "Hilfe-Seite öffnen",
+  "TOOLTIP_HEADER.GO_BACK": "Zurück",
   "TOOLTIP_QR-CODE.GENERATE_QR_CODE": "QR-Code aus eingegebenem Text generieren",
   "TOOLTIP_QR-CODE.MAIL_QR_CODE": "Generierten QR-Code per E-Mail senden",
   "TOOLTIP_SETTINGS.OPEN_ACCORDION": "Einstellungen öffnen",
@@ -138,11 +148,6 @@
   "MOBILE_WEB_COPY_ERROR": "Kopieren fehlgeschlagen. Bitte manuell markieren und kopieren.",
   "CANCEL": "Abbrechen",
   "OK": "OK",
-
-  "------ web footer": "-------",
-  "WEB_FOOTER_Z-CONTROL_FOCUS": "Innovative mobile Lösungen",
-  "WEB_FOOTER_COUNTRY": "Österreich",
-  "WEB_FOOTER_DOWNLOAD_LINK": "Mobile Version herunterladen",
 
   "------ error messages": "-------",
   "ERROR_ALERT_TITLE_ERROR": "Fehler",

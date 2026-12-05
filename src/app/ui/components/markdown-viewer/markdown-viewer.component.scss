@@ -1,22 +1,6 @@
-ion-header {
-  ion-toolbar {
-    --background: var(--ion-color-primary);
-    --color: #fff;
-
-    ion-title,
-    ion-button,
-    ion-icon {
-      color: #fff;
-    }
-
-    // scroll-to-top button
-    ion-buttons[slot="start"] {
-      ion-button {
-        ion-icon {
-          font-size: 20px;
-        }
-      }
-    }
+ion-toolbar {
+  ion-icon {
+    font-size: 1.5rem;
   }
 }
 

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule, ModalController } from '@ionic/angular';
 import { TranslateService } from '@ngx-translate/core';
-import { Subject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 import { HeaderComponent } from './header.component';
 import { UtilsService } from '@app/services/utils.service';
@@ -18,6 +18,8 @@ describe('HeaderComponent', () => {
   ]);
 
   const logoClickedSub = new Subject<boolean>();
+  const backButtonClickedSub = new Subject<void>();
+  const showBackButtonSub = new BehaviorSubject<boolean>(false);
   const _isSmallScreen = false;
 
   const utilsServiceMock = {
@@ -32,6 +34,10 @@ describe('HeaderComponent', () => {
     navigateToTabWithParams: jasmine.createSpy('navigateToTabWithParams'),
     logoClickedSub,
     logoClicked$: logoClickedSub.asObservable(),
+    backButtonClickedSub,
+    backButtonClicked$: backButtonClickedSub.asObservable(),
+    showBackButtonSub,
+    showBackButton$: showBackButtonSub.asObservable(),
   };
 
   beforeEach(waitForAsync(() => {
@@ -100,6 +106,63 @@ describe('HeaderComponent', () => {
     it('should return false for isLargeScreen if utilsService.isSmallScreen is true', () => {
       Object.defineProperty(utilsService, 'isSmallScreen', { get: () => true });
       expect(component.isLargeScreen).toBeFalse();
+    });
+
+    it('should emit backButtonClicked$ when the back button is clicked', () => {
+      const spy = spyOn(utilsService.backButtonClickedSub, 'next');
+      component.goBack(new Event('click'));
+
+      expect(spy).toHaveBeenCalledWith(true);
+    });
+
+    it('should subscribe to showBackButton$ and update showBackButton accordingly', () => {
+      component.showBackButton = false;
+      showBackButtonSub.next(true);
+      fixture.detectChanges();
+      expect(component.showBackButton).toBeTrue();
+
+      showBackButtonSub.next(false);
+      fixture.detectChanges();
+      expect(component.showBackButton).toBeFalse();
+    });
+
+    it('should unsubscribe from all subscriptions on destroy', () => {
+      const subscription1 = jasmine.createSpyObj('Subscription', [
+        'unsubscribe',
+      ]);
+      const subscription2 = jasmine.createSpyObj('Subscription', [
+        'unsubscribe',
+      ]);
+      (component as any).subscriptions = [subscription1, subscription2];
+
+      (component as any).ngOnDestroy();
+
+      expect(subscription1.unsubscribe).toHaveBeenCalled();
+      expect(subscription2.unsubscribe).toHaveBeenCalled();
+    });
+  });
+
+  describe('template rendering', () => {
+    it('should show the back button in the header when showBackButton$ emits true', () => {
+      component.currentTab = Tab.Settings;
+      showBackButtonSub.next(true);
+      fixture.detectChanges();
+
+      const backButton = fixture.nativeElement.querySelector(
+        '#go-back',
+      ) as HTMLElement;
+      expect(backButton).toBeTruthy();
+    });
+
+    it('should not show the back button in the header when showBackButton$ emits false', () => {
+      component.currentTab = Tab.Settings;
+      showBackButtonSub.next(false);
+      fixture.detectChanges();
+
+      const backButton = fixture.nativeElement.querySelector(
+        '#go-back',
+      ) as HTMLElement;
+      expect(backButton).toBeNull();
     });
   });
 });

@@ -56,11 +56,13 @@ export class WindowMockUtil {
    * Mock window.innerWidth specifically (handles read-only property)
    */
   static mockInnerWidth(width: number): void {
-    const originalDescriptor = Object.getOwnPropertyDescriptor(
-      window,
-      'innerWidth'
-    );
-    this.originalDescriptors.set('innerWidth', originalDescriptor);
+    if (!this.originalDescriptors.has('innerWidth')) {
+      const originalDescriptor = Object.getOwnPropertyDescriptor(
+        window,
+        'innerWidth'
+      );
+      this.originalDescriptors.set('innerWidth', originalDescriptor);
+    }
 
     Object.defineProperty(window, 'innerWidth', {
       writable: true,
@@ -73,11 +75,13 @@ export class WindowMockUtil {
    * Mock window.innerHeight specifically (handles read-only property)
    */
   static mockInnerHeight(height: number): void {
-    const originalDescriptor = Object.getOwnPropertyDescriptor(
-      window,
-      'innerHeight'
-    );
-    this.originalDescriptors.set('innerHeight', originalDescriptor);
+    if (!this.originalDescriptors.has('innerHeight')) {
+      const originalDescriptor = Object.getOwnPropertyDescriptor(
+        window,
+        'innerHeight'
+      );
+      this.originalDescriptors.set('innerHeight', originalDescriptor);
+    }
 
     Object.defineProperty(window, 'innerHeight', {
       writable: true,

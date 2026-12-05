@@ -23,7 +23,7 @@
     <app-email-maintenance-accordion></app-email-maintenance-accordion>
 
     <h5 class="ion-text-center settings-section-title" title="">
-      {{ "FEEDBACK" | translate }}
+      {{ "SETTINGS.FEEDBACK.SEPARATOR" | translate }}
     </h5>
     <app-feedback-accordion></app-feedback-accordion>
 
@@ -79,19 +79,6 @@
     <app-get-source-accordion
       [selectedLanguage]="selectedLanguage || 'en'"
     ></app-get-source-accordion>
-    } }
-
-    <!-- Button to show all accordions -->
-    <div class="ion-padding ion-text-center accordion-close-button">
-      <ion-button
-        (click)="showAll()"
-        (keydown.enter)="showAll()"
-        expand="block"
-      >
-        <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
-        {{ 'CLOSE' | translate }}
-      </ion-button>
-    </div>
-    }
+    } } }
   </ion-accordion-group>
 </ion-content>

@@ -1,8 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
-  HttpClientTestingModule,
+  provideHttpClientTesting,
   HttpTestingController,
 } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { IonicModule, ModalController } from '@ionic/angular';
 import { MarkdownModule } from 'ngx-markdown';
 
@@ -23,11 +24,12 @@ describe('MarkdownViewerComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         MarkdownViewerComponent,
-        HttpClientTestingModule,
         IonicModule.forRoot(),
         MarkdownModule.forRoot(),
       ],
       providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
         { provide: ModalController, useValue: modalControllerSpy },
         { provide: UtilsService, useValue: utilsServiceSpy },
       ],
@@ -78,7 +80,7 @@ describe('MarkdownViewerComponent', () => {
 
       expect(console.error).toHaveBeenCalledWith(
         'Error loading changelog:',
-        jasmine.any(Object)
+        jasmine.any(Object),
       );
       expect(component.markdown).toBe('');
     });
@@ -133,7 +135,7 @@ describe('MarkdownViewerComponent', () => {
     });
   });
 
-    it('should call content.scrollToTop with 300 when scrollToTop is called', () => {
+  it('should call content.scrollToTop with 300 when scrollToTop is called', () => {
     const contentSpy = jasmine.createSpyObj('IonContent', ['scrollToTop']);
     (component as any).content = contentSpy;
 

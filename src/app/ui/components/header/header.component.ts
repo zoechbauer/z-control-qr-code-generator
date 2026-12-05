@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, inject } from '@angular/core';
 import {
   IonHeader,
   IonToolbar,
@@ -9,6 +9,7 @@ import {
 } from '@ionic/angular/standalone';
 import { NgIf } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
 
 import { LogoType, Tab } from '@app/shared/enums';
 import { UtilsService } from '@app/services/utils.service';
@@ -31,7 +32,7 @@ import { LogoComponent } from '../logo/logo.component';
     LogoComponent,
   ],
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit, OnDestroy {
   readonly utilsService = inject(UtilsService);
   readonly translate = inject(TranslateService);
 
@@ -39,7 +40,16 @@ export class HeaderComponent {
 
   LogoType = LogoType;
   Tab = Tab;
+  showBackButton = false;
+  subscriptions: Subscription[] = [];
 
+  ngOnInit() {
+    this.subscriptions.push(
+      this.utilsService.showBackButton$.subscribe((show) => {
+        this.showBackButton = show;
+      }),
+    );
+  }
 
   /**
    * Returns true if the screen is large.
@@ -89,9 +99,24 @@ export class HeaderComponent {
   }
 
   /**
+   * Handles the back button click event.
+   * @param event The click event.
+   */
+  goBack(event: Event) {
+    this.utilsService.backButtonClickedSub.next(true);
+  }
+
+  /**
    * Opens the help modal.
    */
   async openHelpModal() {
     await this.utilsService.openHelpModal();
+  }
+
+  /**
+   * Cleans up subscriptions when the component is destroyed.
+   */
+  ngOnDestroy(): void {
+    this.subscriptions.forEach((subscription) => subscription.unsubscribe());
   }
 }

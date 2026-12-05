@@ -2,6 +2,7 @@
   "------ header page": "-------",
   "HEADER_QR_CODE": "QR Code",
   "HEADER_SETTINGS": "Settings",
+
   "------ enums": "-------",
   "QrCodesCountPerPage.FULL_PAGE": "As many as possible",
   "QrCodesCountPerPage.CUSTOM_NUMBER": "I want to enter the number",
@@ -21,13 +22,21 @@
   "SET_QR_CODE_SIZE": "Set QR Code Size for PDF",
   "EMAIL_ADDRESSES": "Manage Email Addresses",
   "SELECT_LANGUAGE": "Select Language",
-  "FEEDBACK": "Feedback",
-  "FEEDBACK_TO": "Feedback to",
   "INFORMATIONS": "Informations",
   "PRIVACY_POLICY": "Privacy Policy",
   "GET_SOURCE_CODE": "Get Source Code",
   "INSTALL_MOBILE_APP": "Install Mobile App",
   "RELEASE-NOTES": "App Version {{versionInfo}} - Release Notes",
+  "SETTINGS.FEEDBACK": {
+    "ACCORDION": "Send feedback to z-control",
+    "SEPARATOR": "Feedback",
+    "Z-CONTROL-DESCRIPTION": "Innovative Open Source Solutions & Tools",
+    "ALWAYS_FREE": "Always Free",
+    "COUNTRY": "Austria",
+    "TOOLTIP": {
+      "CONTACT_SUPPORT": "Contact z-control support via email"
+    }
+  },
 
   "------ print settings": "-------",
   "QR_CODE_SIZE": "Size of QR Code",
@@ -71,6 +80,7 @@
   "TOOLTIP_HEADER.GOTO_QR_CODE": "Switch to QR Code page",
   "TOOLTIP_HEADER.GOTO_SETTINGS": "Switch to Settings page",
   "TOOLTIP_HEADER.OPEN_HELP": "Open Help page",
+  "TOOLTIP_HEADER.GO_BACK": "Go back",
   "TOOLTIP_QR-CODE.GENERATE_QR_CODE": "Generate QR code from entered text",
   "TOOLTIP_QR-CODE.MAIL_QR_CODE": "Send generated QR code via email",
   "TOOLTIP_SETTINGS.OPEN_ACCORDION": "Open settings",
@@ -138,11 +148,6 @@
   "MOBILE_WEB_COPY_ERROR": "Failed to copy text. Please select and copy manually.",
   "CANCEL": "Cancel",
   "OK": "OK",
-
-  "------ web footer": "-------",
-  "WEB_FOOTER_Z-CONTROL_FOCUS": "Innovative Mobile Solutions",
-  "WEB_FOOTER_COUNTRY": "Austria",
-  "WEB_FOOTER_DOWNLOAD_LINK": "Get Mobile Version",
 
   "------ error messages": "-------",
   "ERROR_ALERT_TITLE_ERROR": "Error",

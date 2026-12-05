@@ -1,8 +1,7 @@
 import { TranslateService } from '@ngx-translate/core';
+import { FeedbackAccordionComponent } from './feedback-accordion.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { createTranslateServiceMock } from '@testing/translate-service.mock';
-
-import { FeedbackAccordionComponent } from './feedback-accordion.component';
 
 describe('FeedbackAccordionComponent', () => {
   let component: FeedbackAccordionComponent;
@@ -26,5 +25,14 @@ describe('FeedbackAccordionComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should return the correct mailto link', () => {
+    const expectedMailtoLink = `mailto:zcontrol.app.qr@gmail.com?subject=${component.appName}%20Feedback`;
+    expect(component.mailtoLink).toBe(expectedMailtoLink);
+  });
+
+  it('should have the correct app name', () => {
+    expect(component.appName).toBe('z-control QR Code Generator');
   });
 });

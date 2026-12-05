@@ -7,7 +7,7 @@ import {
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { IonicModule, Platform } from '@ionic/angular';
 import { Storage } from '@ionic/storage-angular';
-import { of } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { Capacitor } from '@capacitor/core';
 import { Keyboard } from '@capacitor/keyboard';
@@ -175,12 +175,15 @@ describe('TabQrPage', () => {
       'showMobileWebEmailOptions',
       'shouldCopyTextAfterManualEmailInstructions',
     ]);
+    let showBackButtonSub = new BehaviorSubject<boolean>(false);
     utilsServiceSpy = jasmine.createSpyObj(
       'UtilsService',
       ['showOrHideIonTabBar'],
       {
         isNative: true,
         isPortrait: true,
+        showBackButtonSub: showBackButtonSub,
+        showBackButton$: showBackButtonSub.asObservable(),
       },
     );
 
@@ -263,6 +266,140 @@ describe('TabQrPage', () => {
 
     it('should render basic structure', () => {
       expect(fixture.nativeElement).toBeTruthy();
+    });
+  });
+
+  describe('ngOnInit', () => {
+    it('should call showOrHideIonTabBar, setupEventListeners, and setupSubscriptions', async () => {
+      const showOrHideIonTabBarSpy = utilsServiceSpy.showOrHideIonTabBar;
+      const setupEventListenersSpy = spyOn<any>(
+        component,
+        'setupEventListeners',
+      );
+      const setupSubscriptionsSpy = spyOn<any>(component, 'setupSubscriptions');
+
+      component.ngOnInit();
+      await fixture.whenStable();
+
+      expect(showOrHideIonTabBarSpy).toHaveBeenCalled();
+      expect(setupEventListenersSpy).toHaveBeenCalled();
+      expect(setupSubscriptionsSpy).toHaveBeenCalled();
+    });
+
+    describe('ngOnInit method', () => {
+      beforeEach(() => {
+        localStorageServiceSpy.initializeServicesAsync.and.stub();
+        localStorageServiceSpy.loadSelectedOrDefaultLanguage.and.returnValue(
+          Promise.resolve('en'),
+        );
+        fileUtilsServiceSpy.deleteAllQrCodeFilesAfterSpecifiedTime.and.returnValue(
+          Promise.resolve(),
+        );
+      });
+
+      it('should initialize component without errors', () => {
+        expect(() => component.ngOnInit()).not.toThrow();
+      });
+
+      it('should set initial screen width', () => {
+        // Arrange
+        WindowMockUtil.mockInnerWidth(1024);
+
+        // Create fresh component to read mocked value
+        const widthTestFixture = TestBed.createComponent(TabQrPage);
+        const widthTestComponent = widthTestFixture.componentInstance;
+
+        // Act
+        widthTestComponent.ngOnInit();
+
+        // Assert
+        expect(widthTestComponent.screenWidth).toBe(1024);
+      });
+
+      it('should set initial number of rows for portrait orientation', () => {
+        // Arrange
+        Object.defineProperty(utilsServiceSpy, 'isPortrait', {
+          get: () => true,
+        });
+        mockMatchMedia.and.returnValue({ matches: true });
+        const freshFixture = TestBed.createComponent(TabQrPage);
+        const freshComponent = freshFixture.componentInstance;
+
+        // Act
+        freshComponent.ngOnInit();
+
+        // Assert
+        expect(freshComponent.nbrOfUsedRows).toBe(6); // Portrait = 6 rows
+      });
+
+      it('should set initial number of rows for landscape orientation', () => {
+        // Arrange
+        Object.defineProperty(utilsServiceSpy, 'isPortrait', {
+          get: () => false,
+        });
+        mockMatchMedia.and.returnValue({ matches: false });
+
+        // Act
+        component.ngOnInit();
+
+        // Assert
+        expect(component.nbrOfUsedRows).toBe(2); // Landscape = 2 rows
+      });
+
+      it('should not add keyboard listeners on web platforms', async () => {
+        Object.defineProperty(utilsServiceSpy, 'isNative', {
+          value: false,
+          writable: true,
+          configurable: true,
+        });
+        keyboardSpy.calls.reset();
+
+        component.ngOnInit();
+        await fixture.whenStable();
+
+        expect(keyboardSpy).not.toHaveBeenCalled();
+      });
+    });
+
+    describe('setupEventListeners', () => {
+      it('should add resize event listeners', () => {
+        spyOn(window, 'addEventListener');
+
+        (component as any).setupEventListeners();
+
+        expect(window.addEventListener).toHaveBeenCalledWith(
+          'resize',
+          jasmine.any(Function),
+        );
+      });
+
+      it('should call showOrHideIonTabBar when window is resized', () => {
+        const showOrHideIonTabBarSpy = utilsServiceSpy.showOrHideIonTabBar;
+        (component as any).setupEventListeners();
+        // Reset the spy call count to ignore the initial call during setup
+        showOrHideIonTabBarSpy.calls.reset();
+
+        window.dispatchEvent(new Event('resize'));
+
+        expect(showOrHideIonTabBarSpy).toHaveBeenCalled();
+      });
+    });
+
+    describe('setupSubscriptions', () => {
+      it('should subscribe to selectedLanguage$ and update translate api', () => {
+        const localStorage = TestBed.inject(LocalStorageService);
+        (localStorage.selectedLanguage$ as any) = of('en');
+
+        const translate = component.translate;
+        // Reset spies if they already exist
+        (translate.use as jasmine.Spy).calls.reset();
+        (translate.setFallbackLang as jasmine.Spy).calls.reset();
+
+        (component as any).setupSubscriptions();
+
+        expect(translate.use).toHaveBeenCalledWith('en');
+        expect(translate.setFallbackLang).toHaveBeenCalledWith('en');
+      });
     });
   });
 
@@ -1013,79 +1150,6 @@ describe('TabQrPage', () => {
         'mock-download-link',
       );
       expect(qrUtilsServiceSpy.printQRCode).toHaveBeenCalled();
-    });
-  });
-
-  describe('ngOnInit method', () => {
-    beforeEach(() => {
-      localStorageServiceSpy.initializeServicesAsync.and.stub();
-      localStorageServiceSpy.loadSelectedOrDefaultLanguage.and.returnValue(
-        Promise.resolve('en'),
-      );
-      fileUtilsServiceSpy.deleteAllQrCodeFilesAfterSpecifiedTime.and.returnValue(
-        Promise.resolve(),
-      );
-    });
-
-    it('should initialize component without errors', () => {
-      expect(() => component.ngOnInit()).not.toThrow();
-    });
-
-    it('should set initial screen width', () => {
-      // Arrange
-      WindowMockUtil.mockInnerWidth(1024);
-
-      // Create fresh component to read mocked value
-      const widthTestFixture = TestBed.createComponent(TabQrPage);
-      const widthTestComponent = widthTestFixture.componentInstance;
-
-      // Act
-      widthTestComponent.ngOnInit();
-
-      // Assert
-      expect(widthTestComponent.screenWidth).toBe(1024);
-    });
-
-    it('should set initial number of rows for portrait orientation', () => {
-      // Arrange
-      Object.defineProperty(utilsServiceSpy, 'isPortrait', { get: () => true });
-      mockMatchMedia.and.returnValue({ matches: true });
-      const freshFixture = TestBed.createComponent(TabQrPage);
-      const freshComponent = freshFixture.componentInstance;
-
-      // Act
-      freshComponent.ngOnInit();
-
-      // Assert
-      expect(freshComponent.nbrOfUsedRows).toBe(6); // Portrait = 6 rows
-    });
-
-    it('should set initial number of rows for landscape orientation', () => {
-      // Arrange
-      Object.defineProperty(utilsServiceSpy, 'isPortrait', {
-        get: () => false,
-      });
-      mockMatchMedia.and.returnValue({ matches: false });
-
-      // Act
-      component.ngOnInit();
-
-      // Assert
-      expect(component.nbrOfUsedRows).toBe(2); // Landscape = 2 rows
-    });
-
-    it('should not add keyboard listeners on web platforms', async () => {
-      Object.defineProperty(utilsServiceSpy, 'isNative', {
-        value: false,
-        writable: true,
-        configurable: true,
-      });
-      keyboardSpy.calls.reset();
-
-      component.ngOnInit();
-      await fixture.whenStable();
-
-      expect(keyboardSpy).not.toHaveBeenCalled();
     });
   });
 
