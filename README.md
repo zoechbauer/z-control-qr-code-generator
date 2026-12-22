@@ -42,7 +42,7 @@ Download now for free and create, share & print QR codes with ease!
 - **Hosting**: Firebase Hosting
 - **Build Tool**: Angular CLI
 - **Icons**: Ionicons
-- **QR Code Generator**: for generating the QR Code we used this library: https://github.com/Cordobo/angularx-qrcode
+- **QR Code Generator**: for generating the QR Code we used this library: [angularx-qrcode](https://github.com/Cordobo/angularx-qrcode)
 
 ## 📁 Project Structure
 
@@ -189,13 +189,12 @@ cd android
 
 ## Documentation
 
-All documentation, deployment guides, and helper tools are located in the [`docs/`](docs/) folder.
+- [Documentation index](docs/README.md)
 
 ## Privacy Policy
 
-See [Privacy Policy in German (DE)](https://z-control-4070.web.app/privacy/qr-code-generator/de).
-
-See [Privacy Policy in English (EN)](https://z-control-4070.web.app/privacy/qr-code-generator/en).
+See [Privacy Policy in German (DE)](https://z-control-4070.web.app/privacy/qr-code-generator/de)  
+See [Privacy Policy in English (EN)](https://z-control-4070.web.app/privacy/qr-code-generator/en)  
 
 ## License
 

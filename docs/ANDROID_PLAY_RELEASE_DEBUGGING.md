@@ -1,8 +1,12 @@
 # Android Play Release Debugging
 
-This guide describes how to install and diagnose the signed Android release build
-on a physical device. It is intended for comparing a Google Play installation
-with an Android Studio or bundletool installation.
+This guide explains how to install and diagnose the signed Android release build
+on a physical device. Use it to compare installations from Google Play with
+installations created in Android Studio or with bundletool.
+
+It documents issues seen with the Play Store release compared with local
+installations of the `z-control QR Code` app and provides a reference for
+debugging and testing the release build.
 
 ## Symptoms
 

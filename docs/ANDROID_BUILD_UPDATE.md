@@ -2,7 +2,8 @@
 
 ## Purpose
 
-This document summarizes the Android and Gradle updates made on 24 November 2026.
+This document summarizes the Android and Gradle updates made on 24 November 2026 on the `z-control QR Code` project, and is used as an internal reference for the build and testing process.
+
 The Play Store build showed intermittent tab navigation and accordion interaction
 issues that did not occur with `ionic cap run android --external -l`.
 

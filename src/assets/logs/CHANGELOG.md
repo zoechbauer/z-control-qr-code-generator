@@ -2,6 +2,19 @@
 
 All recent updates and improvements to our **z&#8209;control QR Code Generator** app.
 
+## [3.2] – YYYY-MM-DD
+
+### 🔧 Internal
+
+- **Updated Dependencies**
+  - Updated dependencies to address high- and critical-severity vulnerabilities.
+- **Improved internal documentation**
+  - Added `docs/npm-dependency-workflow.md` to document recommended npm dependency workflows, including install, ci, and update commands.
+  - Added other relevant documentation from the z&#8209;control IONIC Setup app.
+  - Refactored `docs/README.md` by linking to every document listed in it.
+  - **Unit tests**
+    - test suite: **495 specs passing with 99.6% statement coverage**.
+
 ## [3.1] - 2026-12-04
 
 ### 🚀 Improvements
