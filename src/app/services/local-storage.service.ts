@@ -41,11 +41,23 @@ export class LocalStorageService {
   );
   selectedLanguage$ = this.selectedLanguageSubject.asObservable();
 
+  private storageReady: Promise<Storage> | null = null;
+
   /**
    * Initializes the storage by creating it if it doesn't exist.
    */
+  private ensureStorage(): Promise<Storage> {
+    if (!this.storageReady) {
+      this.storageReady = this.storage.create().catch((error) => {
+        this.storageReady = null;
+        throw error;
+      });
+    }
+    return this.storageReady;
+  }
+
   private async initStorage() {
-    await this.storage.create();
+    await this.ensureStorage();
   }
 
   /**
@@ -102,6 +114,7 @@ export class LocalStorageService {
    * @returns The selected or default language code
    */
   async loadSelectedOrDefaultLanguage(): Promise<string> {
+    await this.ensureStorage();
     const selectedLanguage = await this.storage.get(
       LocalStorage.SelectedLanguage,
     );
@@ -145,6 +158,7 @@ export class LocalStorageService {
       throw new Error('Language must be provided');
     }
     try {
+      await this.ensureStorage();
       await this.storage.set(LocalStorage.SelectedLanguage, language);
       this.selectedLanguageSubject.next(language);
     } catch (error) {
@@ -156,6 +170,7 @@ export class LocalStorageService {
    * Loads the saved email addresses from storage.
    */
   async loadSavedEmailAddresses() {
+    await this.ensureStorage();
     const emailAddresses = await this.storage.get(
       LocalStorage.SavedEmailAddresses,
     );
@@ -174,6 +189,7 @@ export class LocalStorageService {
   async deleteEmailAddress(index: number): Promise<EmailAddressStatus> {
     if (index >= 0 && index < this.savedEmailAddresses.length) {
       this.savedEmailAddresses.splice(index, 1);
+      await this.ensureStorage();
       await this.storage.set(
         LocalStorage.SavedEmailAddresses,
         JSON.stringify(this.savedEmailAddresses),
@@ -206,6 +222,7 @@ export class LocalStorageService {
         !this.savedEmailAddresses.includes(sanitizedEmailAddress)
       ) {
         this.savedEmailAddresses.push(sanitizedEmailAddress);
+        await this.ensureStorage();
         await this.storage.set(
           LocalStorage.SavedEmailAddresses,
           JSON.stringify(this.savedEmailAddresses),
@@ -223,6 +240,7 @@ export class LocalStorageService {
    * Loads the saved print settings from storage or defaults to the default print settings.
    */
   async loadPrintSettings() {
+    await this.ensureStorage();
     const printSettings = await this.storage.get(
       LocalStorage.SavedPrintSettings,
     );
@@ -244,6 +262,7 @@ export class LocalStorageService {
    */
   async savePrintSettings(settings: PrintSettings) {
     try {
+      await this.ensureStorage();
       await this.storage.set(
         LocalStorage.SavedPrintSettings,
         JSON.stringify(settings),

@@ -1,9 +1,10 @@
 # z-control QR Code Generator
 
-Create, share & print QR codes from text or links — fast, easy, and secure!
+**Create, share & print QR codes from text or links** — fast, easy, and secure!
 
 z-control QR Code Generator is a modern, user-friendly app built with Ionic and Angular.  
 Easily convert text or web links into QR codes in seconds, send them directly via email (as image or PDF), and print them in your preferred format.  
+
 Perfect for small businesses, clubs, students, and creative minds.  
 Enjoy a clean, accessible design, step-by-step workflow, and integrated help — all with privacy in mind.
 
@@ -29,6 +30,7 @@ Download now for free and create, share & print QR codes with ease!
 
   [Download from Google Play](https://play.google.com/store/apps/details?id=at.zcontrol.zoe.qrcodeapp)
 
+---
 - **Web App:**  
   [Run the app online (Firebase Hosting)](https://z-control-qr-code.web.app/)
 
@@ -43,6 +45,7 @@ Download now for free and create, share & print QR codes with ease!
 - **Build Tool**: Angular CLI
 - **Icons**: Ionicons
 - **QR Code Generator**: for generating the QR Code we used this library: [angularx-qrcode](https://github.com/Cordobo/angularx-qrcode)
+- **AI**: Github Copilot
 
 ## 📁 Project Structure
 

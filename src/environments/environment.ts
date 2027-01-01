@@ -3,8 +3,8 @@ export const environment = {
   // version info
   version: {
     major: 3,
-    minor: 1,
-    date: '2026-12-04',
+    minor: 2,
+    date: '2027-01-01',
   },
   app: {
     name: 'z-control QR Code Generator',
